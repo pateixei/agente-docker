@@ -1,0 +1,40 @@
+services:
+  langgraph-local:
+    build: ./agent1-langgraph-local
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  langgraph:
+    build: ./agent2-langgraph
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  agentcore:
+    build: ./agent3-agentsquad
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  maf:
+    build: ./agent4-maf
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  m365sdk:
+    build: ./agent5-m365sdk
+    ports:
+      - "8004:8004"
+    env_file:
+      - .env
+    restart: unless-stopped

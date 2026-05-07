@@ -1,0 +1,14 @@
+python-dotenv
+aiohttp
+openai
+langchain-openai
+langchain-core
+langgraph
+microsoft-agents-hosting-aiohttp
+microsoft-agents-hosting-core
+microsoft-agents-authentication-msal
+microsoft-agents-activity
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-grpc
+azure-monitor-opentelemetry-exporter

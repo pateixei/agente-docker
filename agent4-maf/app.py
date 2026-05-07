@@ -1,0 +1,68 @@
+"""
+Servidor do Agente 4 - M365 Agents SDK + Microsoft Agent Framework com aiohttp.
+Mesma arquitetura de rotas dos agents 2 e 3.
+"""
+
+import logging
+import os
+
+from aiohttp import web
+from dotenv import load_dotenv
+
+load_dotenv(override=False)
+
+ms_agents_logger = logging.getLogger("microsoft_agents")
+ms_agents_logger.addHandler(logging.StreamHandler())
+ms_agents_logger.setLevel(logging.INFO)
+
+from agent import AGENT_APP, ADAPTER, CONNECTION_MANAGER, framework_agent, tracer
+from microsoft_agents.hosting.aiohttp import start_agent_process, jwt_authorization_middleware
+
+
+async def health(request: web.Request) -> web.Response:
+    return web.json_response({"status": "ok", "orchestrator": "microsoft-agent-framework"})
+
+
+async def messages(request: web.Request) -> web.Response:
+    try:
+        return await start_agent_process(request, AGENT_APP, ADAPTER)
+    except Exception as e:
+        logging.error(f"Erro ao processar mensagem: {e}")
+        return web.json_response({"error": str(e)}, status=500)
+
+
+async def chat(request: web.Request) -> web.Response:
+    try:
+        body = await request.json()
+        user_message = body.get("message", "")
+        if not user_message:
+            return web.json_response({"error": "campo 'message' obrigatório"}, status=400)
+
+        with tracer.start_as_current_span("agent4.chat_endpoint") as span:
+            span.set_attribute("user.message", user_message[:200])
+            reply = await framework_agent.process_message(user_message)
+            span.set_attribute("reply.length", len(reply))
+            return web.json_response({"reply": reply})
+    except Exception as e:
+        logging.error(f"Erro no chat: {e}")
+        return web.json_response({"error": str(e)}, status=500)
+
+
+def create_app() -> web.Application:
+    bot_app = web.Application(middlewares=[jwt_authorization_middleware])
+    bot_app["agent_configuration"] = CONNECTION_MANAGER.get_default_connection_configuration()
+    bot_app["agent_app"] = AGENT_APP
+    bot_app["adapter"] = ADAPTER
+    bot_app.router.add_post("/messages", messages)
+
+    app = web.Application()
+    app.router.add_get("/health", health)
+    app.router.add_post("/chat", chat)
+    app.add_subapp("/api/", bot_app)
+    return app
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8003))
+    app = create_app()
+    web.run_app(app, host="0.0.0.0", port=port)

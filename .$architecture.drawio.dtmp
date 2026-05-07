@@ -1,0 +1,152 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram id="arch-5agents" name="Arquitetura 5 Agentes">
+    <mxGraphModel dx="1281" dy="856" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f4ff;strokeColor=#0078D4;strokeWidth=2;dashed=0;" value="" vertex="1">
+          <mxGeometry height="320" width="750" x="70" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="dc-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0078D4;" value="Docker Compose" vertex="1">
+          <mxGeometry height="25" width="150" x="85" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=0;" value="agent1-langgraph-local&#xa;LangGraph + FastAPI&#xa;porta 8000" vertex="1">
+          <mxGeometry height="60" width="130" x="90" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=0;" value="agent2-langgraph&#xa;LangGraph + M365 SDK&#xa;porta 8001" vertex="1">
+          <mxGeometry height="60" width="130" x="240" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=0;" value="agent3-agentsquad&#xa;AWS Agent Squad&#xa;+ M365 SDK&#xa;porta 8002" vertex="1">
+          <mxGeometry height="60" width="130" x="390" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=0;" value="agent4-maf&#xa;MS Agent Framework&#xa;+ M365 SDK&#xa;porta 8003" vertex="1">
+          <mxGeometry height="60" width="130" x="540" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=0;" value="agent5-m365sdk&#xa;M365 SDK nativo&#xa;porta 8004" vertex="1">
+          <mxGeometry height="60" width="120" x="690" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="ep-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#333;" value="Endpoints:" vertex="1">
+          <mxGeometry height="20" width="80" x="90" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="ep-health" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999;fontSize=9;" value="/health" vertex="1">
+          <mxGeometry height="22" width="55" x="170" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="ep-chat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999;fontSize=9;" value="/chat" vertex="1">
+          <mxGeometry height="22" width="45" x="235" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="ep-msg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" value="/api/messages" vertex="1">
+          <mxGeometry height="22" width="90" x="290" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="ep-note" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;fontColor=#999;" value="(JWT auth)" vertex="1">
+          <mxGeometry height="22" width="60" x="385" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="host-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#333;" value="Hosting:" vertex="1">
+          <mxGeometry height="20" width="60" x="90" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="host-azure" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F2FF;strokeColor=#0078D4;fontSize=9;" value="Azure" vertex="1">
+          <mxGeometry height="22" width="50" x="155" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="host-aws" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5E6;strokeColor=#FF9900;fontSize=9;" value="AWS" vertex="1">
+          <mxGeometry height="22" width="40" x="212" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="host-gcp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontSize=9;" value="GCP" vertex="1">
+          <mxGeometry height="22" width="40" x="259" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="host-onprem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=9;" value="On-Prem" vertex="1">
+          <mxGeometry height="22" width="55" x="306" y="393" as="geometry" />
+        </mxCell>
+        <mxCell id="host-note" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;fontColor=#666;" value="Docker padrão — qualquer plataforma" vertex="1">
+          <mxGeometry height="20" width="200" x="370" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="env" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=9;fontStyle=2;" value=".env compartilhado" vertex="1">
+          <mxGeometry height="22" width="120" x="90" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="telemetry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=9;fontStyle=2;" value="OpenTelemetry" vertex="1">
+          <mxGeometry height="22" width="90" x="220" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="tunnel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff5e6;strokeColor=#FF9900;fontSize=10;fontStyle=1;" value="Endpoint Público&#xa;ngrok / API Gateway / Front Door" vertex="1">
+          <mxGeometry height="50" width="200" x="910" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="teams" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B83EB;strokeColor=#5B5FC7;fontSize=11;fontStyle=1;fontColor=#fff;" value="Microsoft Teams&#xa;Bot Framework" vertex="1">
+          <mxGeometry height="50" width="200" x="910" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F2E6;strokeColor=#2E7D32;fontSize=10;fontStyle=1;" value="LLM Provider&#xa;Azure AI Foundry / Bedrock / IARA" vertex="1">
+          <mxGeometry height="50" width="200" x="910" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="cli" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666;fontSize=10;" value="chat.py --url&#xa;POST /chat" vertex="1">
+          <mxGeometry height="45" width="200" x="910" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e-a2-t" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;" target="tunnel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-a3-t" edge="1" parent="1" source="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d79b00;" target="tunnel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-a4-t" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#9673a6;" target="tunnel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-a5-t" edge="1" parent="1" source="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;" target="tunnel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-t-teams" edge="1" parent="1" source="tunnel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5B5FC7;strokeWidth=2;fontSize=9;fontColor=#5B5FC7;" target="teams" value="JWT + Activity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cli-dc" edge="1" parent="1" source="cli" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#666;fontSize=9;fontColor=#666;" target="dc" value="localhost:800x">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dc-llm" edge="1" parent="1" source="dc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=9;fontColor=#2E7D32;" target="llm" value="OpenAI API">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#ccc;" value="" vertex="1">
+          <mxGeometry height="55" width="750" x="70" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Legenda:" vertex="1">
+          <mxGeometry height="20" width="60" x="80" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="145" y="588" as="geometry" />
+        </mxCell>
+        <mxCell id="l1t" parent="1" style="text;fontSize=9;" value="LangGraph" vertex="1">
+          <mxGeometry height="18" width="60" x="160" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="230" y="588" as="geometry" />
+        </mxCell>
+        <mxCell id="l2t" parent="1" style="text;fontSize=9;" value="LG + M365" vertex="1">
+          <mxGeometry height="18" width="60" x="245" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="315" y="588" as="geometry" />
+        </mxCell>
+        <mxCell id="l3t" parent="1" style="text;fontSize=9;" value="Agent Squad" vertex="1">
+          <mxGeometry height="18" width="70" x="330" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="410" y="588" as="geometry" />
+        </mxCell>
+        <mxCell id="l4t" parent="1" style="text;fontSize=9;" value="Agent Framework" vertex="1">
+          <mxGeometry height="18" width="90" x="425" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="1" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="525" y="588" as="geometry" />
+        </mxCell>
+        <mxCell id="l5t" parent="1" style="text;fontSize=9;" value="M365 SDK nativo" vertex="1">
+          <mxGeometry height="18" width="90" x="540" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" parent="1" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="640" y="588" as="geometry" />
+        </mxCell>
+        <mxCell id="l6t" parent="1" style="text;fontSize=9;" value="JWT protected" vertex="1">
+          <mxGeometry height="18" width="80" x="655" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-note" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=#666;fontStyle=2;" value="Todos os agentes são containers Docker padrão (Python 3.12) — rodam em qualquer plataforma sem restrições" vertex="1">
+          <mxGeometry height="18" width="700" x="80" y="608" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,13 @@
+python-dotenv
+aiohttp
+openai
+agent-framework-azure-ai==1.0.0rc3
+agent-framework-core==1.0.0rc3
+azure-identity
+microsoft-agents-hosting-aiohttp
+microsoft-agents-hosting-core
+microsoft-agents-authentication-msal
+microsoft-agents-activity
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-grpc
